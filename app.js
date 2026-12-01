@@ -285,12 +285,18 @@ var currentNow = new Date();
     var isConfirming = confirmDeleteId === s.id;
     var delStyle = isConfirming ? 'background:#fee2e2;color:#dc2626;font-weight:600;' : '';
     var delText = isConfirming ? 'Точно?' : '🗑️';
+    var matHtml = s.materials ? '<div class="booking-note">Материалы: ' + s.materials + '</div>' : '';
+
     return '<div class="booking-item">' +
       '<div class="booking-info">' +
         '<div class="booking-client" style="margin:0;">' + s.name + '</div>' +
         '<div class="booking-sub">Цена: <b>' + s.price + ' р.</b> | Расходники: ' + s.cost + ' р.</div>' +
+        matHtml +
       '</div>' +
-      '<button class="act-btn" style="' + delStyle + '" onclick="askDeleteService(' + s.id + ')">' + delText + '</button>' +
+      '<div class="actions">' +
+        '<button class="act-btn" onclick="editService(' + s.id + ')">✏️</button>' +
+        '<button class="act-btn" style="' + delStyle + '" onclick="askDeleteService(' + s.id + ')">' + delText + '</button>' +
+      '</div>' +
     '</div>';
   }).join('');
 
