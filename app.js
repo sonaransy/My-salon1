@@ -149,6 +149,7 @@ function saveService() {
   var id = document.getElementById('edit-service-id').value;
   var name = document.getElementById('srv-name').value.trim();
   var materials = document.getElementById('srv-materials').value.trim();
+  var grams = document.getElementById('srv-grams').value.trim();
   var price = Number(document.getElementById('srv-price').value);
   var cost = Number(document.getElementById('srv-cost').value) || 0;
 
@@ -159,11 +160,12 @@ function saveService() {
     if (idx !== -1) {
       db.services[idx].name = name;
       db.services[idx].materials = materials;
+      db.services[idx].grams = grams;
       db.services[idx].price = price;
       db.services[idx].cost = cost;
     }
   } else {
-    db.services.push({ id: Date.now(), name: name, materials: materials, price: price, cost: cost });
+    db.services.push({ id: Date.now(), name: name, materials: materials, grams: grams, price: price, cost: cost });
   }
 
   resetServiceForm();
@@ -178,6 +180,7 @@ function editService(id) {
   document.getElementById('edit-service-id').value = srv.id;
   document.getElementById('srv-name').value = srv.name;
   document.getElementById('srv-materials').value = srv.materials || '';
+  document.getElementById('srv-grams').value = srv.grams || '';
   document.getElementById('srv-price').value = srv.price;
   document.getElementById('srv-cost').value = srv.cost;
 
@@ -191,6 +194,7 @@ function resetServiceForm() {
   document.getElementById('edit-service-id').value = '';
   document.getElementById('srv-name').value = '';
   document.getElementById('srv-materials').value = '';
+  document.getElementById('srv-grams').value = '';
   document.getElementById('srv-price').value = '';
   document.getElementById('srv-cost').value = '';
 
