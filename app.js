@@ -183,8 +183,8 @@ function renderAll() {
 
   var todayBookings = db.bookings.filter(function(b) { return b.date === todayStr; }).sort(function(a, b) { return a.time.localeCompare(b.time); });
   var summaryEl = document.getElementById('morning-summary');
-  if (todayBookings.length > 0) {
-    summaryEl.innerHTML = 'Сегодня записано клиентов: <b>' + todayBookings.length + '</b>.<br>Первый визит в <b>' + todayBookings.time + '</b> (' + todayBookings.client + ').';
+   if (todayBookings.length > 0) {
+    summaryEl.innerHTML = 'Сегодня записано клиентов: <b>' + todayBookings.length + '</b>.<br>Первый визит в <b>' + todayBookings[0].time + '</b> (' + todayBookings[0].client + ').';
   } else {
     summaryEl.innerHTML = 'На сегодня записей пока нет — можно спокойно выпить кофе.';
   }
