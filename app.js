@@ -121,10 +121,16 @@ function editBooking(id) {
   if (booking) openBookingForm(booking);
 }
 
-function deleteBooking(id) {
-  if (!confirm('Удалить эту запись?')) return;
-  db.bookings = db.bookings.filter(b => b.id !== id);
-  saveDB();
+function askDeleteBooking(id) {
+  if (confirmDeleteId === id) {
+    db.bookings = db.bookings.filter(b => b.id !== id);
+    confirmDeleteId = null;
+    saveDB();
+  } else {
+    confirmDeleteId = id;
+    renderAll();
+    setTimeout(() => { if (confirmDeleteId === id) { confirmDeleteId = null; renderAll(); } }, 3000);
+  }
 }
 
 function addService() {
@@ -140,10 +146,16 @@ function addService() {
   saveDB();
 }
 
-function deleteService(id) {
-  if (!confirm('Удалить услугу из прайса?')) return;
-  db.services = db.services.filter(s => s.id !== id);
-  saveDB();
+function askDeleteService(id) {
+  if (confirmDeleteId === id) {
+    db.services = db.services.filter(s => s.id !== id);
+    confirmDeleteId = null;
+    saveDB();
+  } else {
+    confirmDeleteId = id;
+    renderAll();
+    setTimeout(() => { if (confirmDeleteId === id) { confirmDeleteId = null; renderAll(); } }, 3000);
+  }
 }
 
 function exportBackup() {
@@ -166,7 +178,7 @@ function renderAll() {
   const dayBookings = db.bookings.filter(b => b.date === selectedDate).sort((a,b) => a.time.localeCompare(b.time));
   
   document.getElementById('bookings-list').innerHTML = dayBookings.map(b => {
-    const srv = db.services.find(s => s.id === b.serviceId) || { name: 'Удаленная услуга', price: 0 };
+     const isConfirming = confirmDeleteId === b.id;
     return `
       <div class="booking-item">
         <div class="booking-info">
@@ -176,7 +188,9 @@ function renderAll() {
         </div>
         <div class="actions">
           <button class="act-btn" onclick="editBooking(${b.id})">✏️</button>
-          <button class="act-btn" onclick="deleteBooking(${b.id})">🗑️</button>
+          <button class="act-btn" style="${isConfirming ? 'background:#fee2e2;color:#dc2626;font-weight:600;' : ''}" onclick="askDeleteBooking(${b.id})">
+            ${isConfirming ? 'Точно?' : '🗑️'}
+          </button>
         </div>
       </div>
     `;
