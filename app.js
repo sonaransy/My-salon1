@@ -181,12 +181,35 @@ function exportBackup() {
 function renderAll() {
   renderCalendar();
 
+var currentNow = new Date();
+  var hour = currentNow.getHours();
+  var greeting = 'Доброй ночи!';
+  if (hour >= 5 && hour < 12) greeting = 'Доброе утро!';
+  else if (hour >= 12 && hour < 18) greeting = 'Добрый день!';
+  else if (hour >= 18 && hour < 23) greeting = 'Добрый вечер!';
+
+  var titleEl = document.getElementById('morning-title');
+  if (titleEl) titleEl.innerText = greeting;
+
+  var currentTimeStr = String(hour).padStart(2, '0') + ':' + String(currentNow.getMinutes()).padStart(2, '0');
   var todayBookings = db.bookings.filter(function(b) { return b.date === todayStr; }).sort(function(a, b) { return a.time.localeCompare(b.time); });
   var summaryEl = document.getElementById('morning-summary');
-   if (todayBookings.length > 0) {
-    summaryEl.innerHTML = 'Сегодня записано клиентов: <b>' + todayBookings.length + '</b>.<br>Первый визит в <b>' + todayBookings[0].time + '</b> (' + todayBookings[0].client + ').';
+
+  if (todayBookings.length > 0) {
+    var nextBooking = todayBookings.find(function(b) { return b.time > currentTimeStr; });
+    var visitText = '';
+
+    if (nextBooking) {
+      var isFirst = (nextBooking.id === todayBookings[0].id);
+      var label = isFirst ? 'Первый визит в ' : 'Следующий клиент в ';
+      visitText = label + '<b>' + nextBooking.time + '</b> (' + nextBooking.client + ').';
+    } else {
+      visitText = 'На сегодня все клиенты уже приняты!';
+    }
+
+    summaryEl.innerHTML = 'Сегодня записано клиентов: <b>' + todayBookings.length + '</b>.<br>' + visitText;
   } else {
-    summaryEl.innerHTML = 'На сегодня записей пока нет — можно спокойно выпить кофе.';
+    summaryEl.innerHTML = 'На сегодня записей пока нет — можно спокойно отдохнуть.';
   }
 
   document.getElementById('selected-date-title').innerText = 'Записи на ' + formatReadableDate(selectedDate);
