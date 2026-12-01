@@ -208,20 +208,35 @@ function renderAll() {
   `).join('');
 
   const monthPrefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
-  document.getElementById('finance-month-title').innerText = `Финансы: ${monthNames[viewMonth]} ${viewYear}`;
-  
-  let income = 0, expense = 0, count = 0;
-  db.bookings.filter(b => b.date.startsWith(monthPrefix)).forEach(b => {
-    const srv = db.services.find(s => s.id === b.serviceId);
-    if (srv) { income += srv.price; expense += srv.cost; count++; }
-  });
+    document.getElementById('finance-month-title').innerText = `${monthNames[viewMonth]} ${viewYear}`;
+    
+    let mIncome = 0, mExpense = 0, mCount = 0;
+    db.bookings.filter(b => b.date.startsWith(monthPrefix)).forEach(b => {
+      const srv = db.services.find(s => s.id === b.serviceId);
+      if (srv) { mIncome += srv.price; mExpense += srv.cost; mCount++; }
+    });
 
-  document.getElementById('finance-stats').innerHTML = `
-    <div class="stat-row"><span>Клиентов за месяц:</span><b>${count}</b></div>
-    <div class="stat-row"><span>Выручка:</span><b>${income} р.</b></div>
-    <div class="stat-row"><span>Себестоимость расходников:</span><b style="color:var(--danger)">−${expense} р.</b></div>
-    <div class="stat-row"><span>Чистая прибыль:</span><b style="color:var(--success); font-size:18px;">${income - expense} р.</b></div>
-  `;
-}
+    document.getElementById('finance-stats').innerHTML = `
+      <div class="stat-row"><span>Клиентов за месяц:</span><b>${mCount}</b></div>
+      <div class="stat-row"><span>Выручка:</span><b>${mIncome} р.</b></div>
+      <div class="stat-row"><span>Себестоимость расходников:</span><b style="color:var(--danger)">−${mExpense} р.</b></div>
+      <div class="stat-row"><span>Чистая прибыль:</span><b style="color:var(--success); font-size:18px;">${mIncome - mExpense} р.</b></div>
+    `;
+  
+  const yearPrefix = `${viewYear}-`;
+    document.getElementById('finance-year-title').innerText = `Итоги за ${viewYear} год`;
+
+    let yIncome = 0, yExpense = 0, yCount = 0;
+    db.bookings.filter(b => b.date.startsWith(yearPrefix)).forEach(b => {
+      const srv = db.services.find(s => s.id === b.serviceId);
+      if (srv) { yIncome += srv.price; yExpense += srv.cost; yCount++; }
+    });
+
+    document.getElementById('finance-year-stats').innerHTML = `
+      <div class="stat-row"><span>Клиентов за год:</span><b>${yCount}</b></div>
+      <div class="stat-row"><span>Годовая выручка:</span><b>${yIncome} р.</b></div>
+      <div class="stat-row"><span>Расходники за год:</span><b style="color:var(--danger)">−${yExpense} р.</b></div>
+      <div class="stat-row"><span>Чистая прибыль за год:</span><b style="color:var(--success); font-size:18px;">${yIncome - yExpense} р.</b></div>
+    `;
 
 renderAll();
