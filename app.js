@@ -214,6 +214,18 @@ function askDeleteService(id) {
   }
 }
 
+function saveMonthlyExpenses() {
+  if (!db.expenses) db.expenses = {};
+  var monthPrefix = viewYear + '-' + String(viewMonth + 1).padStart(2, '0');
+  db.expenses[monthPrefix] = {
+    rent: Number(document.getElementById('exp-rent').value) || 0,
+    utility: Number(document.getElementById('exp-utility').value) || 0,
+    tax: Number(document.getElementById('exp-tax').value) || 0
+  };
+  localStorage.setItem('salon_db_v2', JSON.stringify(db));
+  renderFinanceOnly();
+}
+
 function exportBackup() {
   var dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(db));
   var a = document.createElement('a');
@@ -311,54 +323,90 @@ var currentNow = new Date();
     '</div>';
   }).join('');
 
+   renderFinanceOnly();
+}
+
+function renderFinanceOnly() {
+  if (!db.expenses) db.expenses = {};
   var monthPrefix = viewYear + '-' + String(viewMonth + 1).padStart(2, '0');
+
   var finMonthTitle = document.getElementById('finance-month-title');
   if (finMonthTitle) finMonthTitle.innerText = monthNames[viewMonth] + ' ' + viewYear;
 
-  var mIncome = 0, mExpense = 0, mCount = 0;
+  var expTitle = document.getElementById('fixed-expenses-title');
+  if (expTitle) expTitle.innerText = 'Расходы: ' + monthNames[viewMonth].toLowerCase() + ' ' + viewYear;
+
+  // Заполняем поля расходов для выбранного месяца (если не в фокусе)
+  var curExp = db.expenses[monthPrefix] || { rent: 0, utility: 0, tax: 0 };
+  var rentEl = document.getElementById('exp-rent');
+  var utilEl = document.getElementById('exp-utility');
+  var taxEl = document.getElementById('exp-tax');
+
+  if (rentEl && document.activeElement !== rentEl) rentEl.value = curExp.rent || '';
+  if (utilEl && document.activeElement !== utilEl) utilEl.value = curExp.utility || '';
+  if (taxEl && document.activeElement !== taxEl) taxEl.value = curExp.tax || '';
+
+  var mFixed = Number(curExp.rent || 0) + Number(curExp.utility || 0) + Number(curExp.tax || 0);
+
+  var mIncome = 0, mMatExpense = 0, mCount = 0;
   db.bookings.filter(function(b) { return b.date.startsWith(monthPrefix); }).forEach(function(b) {
     var srv = db.services.find(function(s) { return s.id === b.serviceId; });
     if (srv) {
       var work = Number(srv.price || 0);
       var mat = Number(srv.cost || 0);
       mIncome += (work + mat);
-      mExpense += mat;
+      mMatExpense += mat;
       mCount++;
     }
   });
+
+  var mNetProfit = mIncome - mMatExpense - mFixed;
 
   var finStats = document.getElementById('finance-stats');
   if (finStats) {
     finStats.innerHTML =
       '<div class="stat-row"><span>Клиентов за месяц:</span><b>' + mCount + '</b></div>' +
       '<div class="stat-row"><span>Выручка:</span><b>' + mIncome + ' р.</b></div>' +
-      '<div class="stat-row"><span>Себестоимость расходников:</span><b style="color:var(--danger)">−' + mExpense + ' р.</b></div>' +
-      '<div class="stat-row"><span>Чистая прибыль:</span><b style="color:var(--success); font-size:18px;">' + (mIncome - mExpense) + ' р.</b></div>';
+      '<div class="stat-row"><span>Расходники:</span><b style="color:var(--danger)">−' + mMatExpense + ' р.</b></div>' +
+      '<div class="stat-row"><span>Аренда, коммуналка, налог:</span><b style="color:var(--danger)">−' + mFixed + ' р.</b></div>' +
+      '<div class="stat-row"><span>Итоговый доход за месяц:</span><b style="color:var(--success); font-size:18px;">' + mNetProfit + ' р.</b></div>';
   }
 
+  // Годовые итоги
   var yearPrefix = viewYear + '-';
   var finYearTitle = document.getElementById('finance-year-title');
   if (finYearTitle) finYearTitle.innerText = 'Итоги за ' + viewYear + ' год';
 
-  var yIncome = 0, yExpense = 0, yCount = 0;
+  var yIncome = 0, yMatExpense = 0, yCount = 0;
   db.bookings.filter(function(b) { return b.date.startsWith(yearPrefix); }).forEach(function(b) {
     var srv = db.services.find(function(s) { return s.id === b.serviceId; });
     if (srv) {
       var work = Number(srv.price || 0);
       var mat = Number(srv.cost || 0);
       yIncome += (work + mat);
-      yExpense += mat;
+      yMatExpense += mat;
       yCount++;
     }
   });
+
+  var yFixed = 0;
+  Object.keys(db.expenses).forEach(function(mKey) {
+    if (mKey.startsWith(yearPrefix)) {
+      var item = db.expenses[mKey];
+      yFixed += (Number(item.rent || 0) + Number(item.utility || 0) + Number(item.tax || 0));
+    }
+  });
+
+  var yNetProfit = yIncome - yMatExpense - yFixed;
 
   var finYearStats = document.getElementById('finance-year-stats');
   if (finYearStats) {
     finYearStats.innerHTML =
       '<div class="stat-row"><span>Клиентов за год:</span><b>' + yCount + '</b></div>' +
       '<div class="stat-row"><span>Годовая выручка:</span><b>' + yIncome + ' р.</b></div>' +
-      '<div class="stat-row"><span>Расходники за год:</span><b style="color:var(--danger)">−' + yExpense + ' р.</b></div>' +
-      '<div class="stat-row"><span>Чистая прибыль за год:</span><b style="color:var(--success); font-size:18px;">' + (yIncome - yExpense) + ' р.</b></div>';
+      '<div class="stat-row"><span>Расходники за год:</span><b style="color:var(--danger)">−' + yMatExpense + ' р.</b></div>' +
+      '<div class="stat-row"><span>Аренда, коммуналка, налог:</span><b style="color:var(--danger)">−' + yFixed + ' р.</b></div>' +
+      '<div class="stat-row"><span>Чистая прибыль за год:</span><b style="color:var(--success); font-size:18px;">' + yNetProfit + ' р.</b></div>';
   }
 }
 
