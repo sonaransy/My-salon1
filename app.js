@@ -260,7 +260,8 @@ var currentNow = new Date();
   var dayBookings = db.bookings.filter(function(b) { return b.date === selectedDate; }).sort(function(a, b) { return a.time.localeCompare(b.time); });
 
   var bookingsHtml = dayBookings.map(function(b) {
-    var srv = db.services.find(function(s) { return s.id === b.serviceId; }) || { name: 'Удаленная услуга', price: 0 };
+    var srv = db.services.find(function(s) { return s.id === b.serviceId; }) || { name: 'Удаленная услуга', price: 0, cost: 0 };
+    var totalPrice = Number(srv.price || 0) + Number(srv.cost || 0);
     var isConfirming = confirmDeleteId === b.id;
     var delStyle = isConfirming ? 'background:#fee2e2;color:#dc2626;font-weight:600;' : '';
     var delText = isConfirming ? 'Точно?' : '🗑️';
@@ -277,6 +278,13 @@ var currentNow = new Date();
         '<button class="act-btn" style="' + delStyle + '" onclick="askDeleteBooking(' + b.id + ')">' + delText + '</button>' +
       '</div>' +
     '</div>';
+  }).join('');
+
+  document.getElementById('bookings-list').innerHTML = bookingsHtml || '<p class="hint">На этот день записей нет.</p>';
+
+  document.getElementById('book-service').innerHTML = db.services.map(function(s) {
+    var total = Number(s.price || 0) + Number(s.cost || 0);
+    return '<option value="' + s.id + '">' + s.name + ' (' + total + ' р.)</option>';
   }).join('');
 
   document.getElementById('bookings-list').innerHTML = bookingsHtml || '<p class="hint">На этот день записей нет.</p>';
