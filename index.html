@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Мой Салон</title>
+</head>
+<body>
+
+<div class="app">
+  <!-- Экран 1: Записи -->
+  <div id="tab-schedule" class="tab-content">
+    <div class="card summary-card">
+      <div class="summary-badge">Утренняя сводка</div>
+      <h2 id="morning-title">Доброе утро!</h2>
+      <p id="morning-summary">Загружаем расписание...</p>
+    </div>
+
+    <div class="card">
+      <div class="cal-header">
+        <button class="icon-btn" onclick="changeMonth(-1)">‹</button>
+        <h3 id="cal-month-title">Месяц</h3>
+        <button class="icon-btn" onclick="changeMonth(1)">›</button>
+      </div>
+      <div class="weekdays">
+        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+      </div>
+      <div class="grid" id="calendar-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <h3 id="selected-date-title">Записи</h3>
+        <button class="small-btn" onclick="openBookingForm()">+ Запись</button>
+      </div>
+
+      <div id="booking-form" class="form-box" style="display:none;">
+        <h4 id="form-title">Новая запись</h4>
+        <input type="hidden" id="edit-booking-id" />
+        <label>Время</label>
+        <input type="time" id="book-time" value="10:00" />
+        <label>Имя клиента</label>
+        <input type="text" id="book-client" placeholder="Например: Анна" />
+        <label>Услуга</label>
+        <select id="book-service"></select>
+        <label>Заметка (формула краски, пожелания)</label>
+        <input type="text" id="book-note" placeholder="Необязательно" />
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="closeBookingForm()">Отмена</button>
+          <button class="btn-primary" onclick="saveBooking()">Сохранить</button>
+        </div>
+      </div>
+
+      <div id="bookings-list"></div>
+    </div>
+  </div>
+
+  <!-- Экран 2: Услуги и расходники -->
+  <div id="tab-services" class="tab-content" style="display:none;">
+    <div class="card">
+      <h3>Услуги и расходники</h3>
+      <p class="hint">Укажите цену услуги и среднюю стоимость материалов на 1 клиента.</p>
+      <div id="services-list"></div>
+      
+      <div class="form-box" style="margin-top: 14px;">
+        <h4>Добавить услугу</h4>
+        <input type="text" id="srv-name" placeholder="Название (напр. Стрижка)" />
+        <div class="btn-row">
+          <input type="number" id="srv-price" placeholder="Цена (р.)" />
+          <input type="number" id="srv-cost" placeholder="Расходники (р.)" />
+        </div>
+        <button class="btn-primary" onclick="addService()">+ Добавить в прайс</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Экран 3: Финансы -->
+  <div id="tab-finance" class="tab-content" style="display:none;">
+    <div class="card">
+      <h3 id="finance-month-title">Итоги месяца</h3>
+      <div id="finance-stats"></div>
+      <button class="btn-outline" onclick="exportBackup()">Скачать резервную копию (JSON)</button>
+    </div>
+  </div>
+
+  <!-- Нижняя панель навигации -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('schedule', this)">
+      <span class="nav-icon">📅</span>
+      <span>Записи</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('services', this)">
+      <span class="nav-icon">✂️</span>
+      <span>Услуги</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('finance', this)">
+      <span class="nav-icon">💰</span>
+      <span>Доходы</span>
+    </button>
+  </nav>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
