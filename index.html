@@ -81,12 +81,25 @@
   <!-- Экран 3: Финансы -->
   <div id="tab-finance" class="tab-content" style="display:none;">
     <div class="card">
-      <h3 id="finance-month-title">Итоги месяца</h3>
+      <div class="cal-header">
+        <button class="icon-btn" onclick="changeMonth(-1)">‹</button>
+        <h3 id="finance-month-title">Месяц</h3>
+        <button class="icon-btn" onclick="changeMonth(1)">›</button>
+      </div>
       <div id="finance-stats"></div>
-      <button class="btn-outline" onclick="exportBackup()">Скачать резервную копию (JSON)</button>
+    </div>
+
+    <div class="card">
+      <h3 id="finance-year-title">Итоги за год</h3>
+      <div id="finance-year-stats"></div>
+    </div>
+
+    <div class="card">
+      <h3>Резервная копия</h3>
+      <p class="hint">Сохраняйте файл раз в неделю, чтобы не потерять базу клиентов.</p>
+      <button class="btn-outline" style="margin-top:0;" onclick="exportBackup()">Скачать резервную копию (JSON)</button>
     </div>
   </div>
-
   <!-- Нижняя панель навигации -->
   <nav class="bottom-nav">
     <button class="nav-btn active" onclick="switchTab('schedule', this)">
