@@ -287,14 +287,6 @@ var currentNow = new Date();
     return '<option value="' + s.id + '">' + s.name + ' (' + total + ' р.)</option>';
   }).join('');
 
-  document.getElementById('bookings-list').innerHTML = bookingsHtml || '<p class="hint">На этот день записей нет.</p>';
-    var srv = db.services.find(function(s) { return s.id === b.serviceId; }) || { name: 'Удаленная услуга', price: 0, cost: 0 };
-    var totalPrice = Number(srv.price || 0) + Number(srv.cost || 0);
-  document.getElementById('book-service').innerHTML = db.services.map(function(s) {
-    var total = Number(s.price || 0) + Number(s.cost || 0);
-    return '<option value="' + s.id + '">' + s.name + ' (' + total + ' р.)</option>';
-  }).join('');
-
    document.getElementById('services-list').innerHTML = db.services.map(function(s) {
     var isConfirming = confirmDeleteId === s.id;
     var delStyle = isConfirming ? 'background:#fee2e2;color:#dc2626;font-weight:600;' : '';
