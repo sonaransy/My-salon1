@@ -145,17 +145,57 @@ function askDeleteBooking(id) {
   }
 }
 
-function addService() {
+function saveService() {
+  var id = document.getElementById('edit-service-id').value;
   var name = document.getElementById('srv-name').value.trim();
+  var materials = document.getElementById('srv-materials').value.trim();
   var price = Number(document.getElementById('srv-price').value);
   var cost = Number(document.getElementById('srv-cost').value) || 0;
-  if (!name || !price) return alert('Укажите название и цену');
 
-  db.services.push({ id: Date.now(), name: name, price: price, cost: cost });
+  if (!name || !price) return alert('Укажите название услуги и цену');
+
+  if (id) {
+    var idx = db.services.findIndex(function(s) { return s.id === Number(id); });
+    if (idx !== -1) {
+      db.services[idx].name = name;
+      db.services[idx].materials = materials;
+      db.services[idx].price = price;
+      db.services[idx].cost = cost;
+    }
+  } else {
+    db.services.push({ id: Date.now(), name: name, materials: materials, price: price, cost: cost });
+  }
+
+  resetServiceForm();
+  saveDB();
+}
+
+function editService(id) {
+  var srv = db.services.find(function(s) { return s.id === id; });
+  if (!srv) return;
+
+  document.getElementById('srv-form-title').innerText = 'Редактировать услугу';
+  document.getElementById('edit-service-id').value = srv.id;
+  document.getElementById('srv-name').value = srv.name;
+  document.getElementById('srv-materials').value = srv.materials || '';
+  document.getElementById('srv-price').value = srv.price;
+  document.getElementById('srv-cost').value = srv.cost;
+
+  document.getElementById('srv-submit-btn').innerText = 'Сохранить';
+  document.getElementById('srv-cancel-btn').style.display = 'block';
+  document.getElementById('service-form-box').scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetServiceForm() {
+  document.getElementById('srv-form-title').innerText = 'Добавить услугу';
+  document.getElementById('edit-service-id').value = '';
   document.getElementById('srv-name').value = '';
+  document.getElementById('srv-materials').value = '';
   document.getElementById('srv-price').value = '';
   document.getElementById('srv-cost').value = '';
-  saveDB();
+
+  document.getElementById('srv-submit-btn').innerText = '+ Добавить в прайс';
+  document.getElementById('srv-cancel-btn').style.display = 'none';
 }
 
 function askDeleteService(id) {
