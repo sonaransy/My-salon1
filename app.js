@@ -241,29 +241,33 @@ function renderAll() {
     if (srv) { mIncome += srv.price; mExpense += srv.cost; mCount++; }
   });
 
-  var finStats = document.getElementById('finance-stats');
+var finStats = document.getElementById('finance-stats');
   if (finStats) {
-    finStats.innerHTML = 'Клиентов за месяц:' + mCount + '' +
-'Выручка:' + mIncome + ' р.' +
-'Себестоимость расходников:−' + mExpense + ' р.' +
-'Чистая прибыль:' + (mIncome - mExpense) + ' р.';
-}
+    finStats.innerHTML =
+      '<div class="stat-row"><span>Клиентов за месяц:</span><b>' + mCount + '</b></div>' +
+      '<div class="stat-row"><span>Выручка:</span><b>' + mIncome + ' р.</b></div>' +
+      '<div class="stat-row"><span>Себестоимость расходников:</span><b style="color:var(--danger)">−' + mExpense + ' р.</b></div>' +
+      '<div class="stat-row"><span>Чистая прибыль:</span><b style="color:var(--success); font-size:18px;">' + (mIncome - mExpense) + ' р.</b></div>';
+  }
 
   var yearPrefix = viewYear + '-';
   var finYearTitle = document.getElementById('finance-year-title');
   if (finYearTitle) finYearTitle.innerText = 'Итоги за ' + viewYear + ' год';
+
   var yIncome = 0, yExpense = 0, yCount = 0;
-    db.bookings.filter(function(b) { return b.date.startsWith(yearPrefix); }).forEach(function(b) {
-  var srv = db.services.find(function(s) { return s.id === b.serviceId; });
-  if (srv) { yIncome += srv.price; yExpense += srv.cost; yCount++; }
-});
+  db.bookings.filter(function(b) { return b.date.startsWith(yearPrefix); }).forEach(function(b) {
+    var srv = db.services.find(function(s) { return s.id === b.serviceId; });
+    if (srv) { yIncome += srv.price; yExpense += srv.cost; yCount++; }
+  });
+
   var finYearStats = document.getElementById('finance-year-stats');
   if (finYearStats) {
     finYearStats.innerHTML =
-    'Клиентов за год:' + yCount + '' +
-    'Годовая выручка:' + yIncome + ' р.' +
-    'Расходники за год:−' + yExpense + ' р.' +
-    'Чистая прибыль за год:' + (yIncome - yExpense) + ' р.';
+      '<div class="stat-row"><span>Клиентов за год:</span><b>' + yCount + '</b></div>' +
+      '<div class="stat-row"><span>Годовая выручка:</span><b>' + yIncome + ' р.</b></div>' +
+      '<div class="stat-row"><span>Расходники за год:</span><b style="color:var(--danger)">−' + yExpense + ' р.</b></div>' +
+      '<div class="stat-row"><span>Чистая прибыль за год:</span><b style="color:var(--success); font-size:18px;">' + (yIncome - yExpense) + ' р.</b></div>';
+  }
 }
-}
+
 renderAll();
