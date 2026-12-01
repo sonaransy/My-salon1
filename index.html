@@ -111,6 +111,23 @@
     </div>
 
     <div class="card">
+      <h3 id="fixed-expenses-title">Расходы за месяц</h3>
+      <p class="hint">Укажите обязательные платежи — они автоматически вычтутся из прибыли.</p>
+      <label>Аренда помещения (р.)</label>
+      <input type="number" id="exp-rent" placeholder="0" oninput="saveMonthlyExpenses()" />
+      <div class="btn-row">
+        <div style="flex:1;">
+          <label>Коммуналка (р.)</label>
+          <input type="number" id="exp-utility" placeholder="0" oninput="saveMonthlyExpenses()" />
+        </div>
+        <div style="flex:1;">
+          <label>Налог (р.)</label>
+          <input type="number" id="exp-tax" placeholder="0" oninput="saveMonthlyExpenses()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
       <h3 id="finance-year-title">Итоги за год</h3>
       <div id="finance-year-stats"></div>
     </div>
