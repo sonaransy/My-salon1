@@ -60,10 +60,10 @@
   </div>
 
   <!-- Экран 2: Услуги и расходники -->
- <div id="tab-services" class="tab-content" style="display:none;">
+<div id="tab-services" class="tab-content" style="display:none;">
     <div class="card">
       <h3>Услуги и расходники</h3>
-      <p class="hint">Укажите цену услуги, список материалов и их общую стоимость на 1 клиента.</p>
+      <p class="hint">Укажите цену услуги, расходник, его вес и стоимость в рублях.</p>
       <div id="services-list"></div>
       
       <div class="form-box" style="margin-top: 14px;" id="service-form-box">
@@ -71,15 +71,23 @@
         <input type="hidden" id="edit-service-id" />
         <label>Название услуги</label>
         <input type="text" id="srv-name" placeholder="Например: Сложное окрашивание" />
-        <label>Какие расходники нужны (текстом)</label>
-        <input type="text" id="srv-materials" placeholder="Например: Краска, окислитель, фольга" />
+        <div class="btn-row">
+          <div style="flex:2;">
+            <label>Расходник</label>
+            <input type="text" id="srv-materials" placeholder="Например: Краска" />
+          </div>
+          <div style="flex:1;">
+            <label>Кол-во (г)</label>
+            <input type="number" id="srv-grams" placeholder="60" />
+          </div>
+        </div>
         <div class="btn-row">
           <div style="flex:1;">
             <label>Цена услуги (р.)</label>
             <input type="number" id="srv-price" placeholder="160" />
           </div>
           <div style="flex:1;">
-            <label>Себестоимость (р.)</label>
+            <label>Стоимость расходника (р.)</label>
             <input type="number" id="srv-cost" placeholder="40" />
           </div>
         </div>
