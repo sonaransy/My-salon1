@@ -225,6 +225,29 @@ function saveMonthlyExpenses() {
   localStorage.setItem('salon_db_v2', JSON.stringify(db));
   renderFinanceOnly();
 }
+function importBackup(event) {
+  var file = event.target.files[0];
+  if (!file) return;
+
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      var parsed = JSON.parse(e.target.result);
+      if (parsed && Array.isArray(parsed.services) && Array.isArray(parsed.bookings)) {
+        db = parsed;
+        if (!db.expenses) db.expenses = {};
+        saveDB();
+        alert('База данных успешно восстановлена!');
+      } else {
+        alert('Ошибка: выбран неверный файл резервной копии.');
+      }
+    } catch (err) {
+      alert('Не удалось прочитать файл. Убедитесь, что это резервная копия .json');
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
 
 function exportBackup() {
   var dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(db));
