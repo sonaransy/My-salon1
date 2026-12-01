@@ -316,7 +316,7 @@ var currentNow = new Date();
   if (finMonthTitle) finMonthTitle.innerText = monthNames[viewMonth] + ' ' + viewYear;
 
   var mIncome = 0, mExpense = 0, mCount = 0;
- db.bookings.filter(function(b) { return b.date.startsWith(monthPrefix); }).forEach(function(b) {
+  db.bookings.filter(function(b) { return b.date.startsWith(monthPrefix); }).forEach(function(b) {
     var srv = db.services.find(function(s) { return s.id === b.serviceId; });
     if (srv) {
       var work = Number(srv.price || 0);
@@ -327,7 +327,7 @@ var currentNow = new Date();
     }
   });
 
-var finStats = document.getElementById('finance-stats');
+  var finStats = document.getElementById('finance-stats');
   if (finStats) {
     finStats.innerHTML =
       '<div class="stat-row"><span>Клиентов за месяц:</span><b>' + mCount + '</b></div>' +
@@ -343,7 +343,13 @@ var finStats = document.getElementById('finance-stats');
   var yIncome = 0, yExpense = 0, yCount = 0;
   db.bookings.filter(function(b) { return b.date.startsWith(yearPrefix); }).forEach(function(b) {
     var srv = db.services.find(function(s) { return s.id === b.serviceId; });
-    if (srv) { yIncome += srv.price; yExpense += srv.cost; yCount++; }
+    if (srv) {
+      var work = Number(srv.price || 0);
+      var mat = Number(srv.cost || 0);
+      yIncome += (work + mat);
+      yExpense += mat;
+      yCount++;
+    }
   });
 
   var finYearStats = document.getElementById('finance-year-stats');
