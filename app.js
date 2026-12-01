@@ -269,7 +269,7 @@ var currentNow = new Date();
     return '<div class="booking-item">' +
       '<div class="booking-info">' +
         '<div><span class="booking-time">' + b.time + '</span><span class="booking-client">' + b.client + '</span></div>' +
-        '<div class="booking-sub">' + srv.name + ' • ' + srv.price + ' р.</div>' +
+        '<div class="booking-sub">' + srv.name + ' • ' + totalPrice + ' р.</div>' +
         noteHtml +
       '</div>' +
       '<div class="actions">' +
@@ -280,15 +280,18 @@ var currentNow = new Date();
   }).join('');
 
   document.getElementById('bookings-list').innerHTML = bookingsHtml || '<p class="hint">На этот день записей нет.</p>';
-
+    var srv = db.services.find(function(s) { return s.id === b.serviceId; }) || { name: 'Удаленная услуга', price: 0, cost: 0 };
+    var totalPrice = Number(srv.price || 0) + Number(srv.cost || 0);
   document.getElementById('book-service').innerHTML = db.services.map(function(s) {
-    return '<option value="' + s.id + '">' + s.name + ' (' + s.price + ' р.)</option>';
+    var total = Number(s.price || 0) + Number(s.cost || 0);
+    return '<option value="' + s.id + '">' + s.name + ' (' + total + ' р.)</option>';
   }).join('');
 
-  document.getElementById('services-list').innerHTML = db.services.map(function(s) {
+   document.getElementById('services-list').innerHTML = db.services.map(function(s) {
     var isConfirming = confirmDeleteId === s.id;
     var delStyle = isConfirming ? 'background:#fee2e2;color:#dc2626;font-weight:600;' : '';
     var delText = isConfirming ? 'Точно?' : '🗑️';
+    var total = Number(s.price || 0) + Number(s.cost || 0);
     var matInfo = '';
     if (s.materials || s.grams) {
       var gramsText = s.grams ? ' (' + s.grams + ' г)' : '';
@@ -297,8 +300,8 @@ var currentNow = new Date();
 
     return '<div class="booking-item">' +
       '<div class="booking-info">' +
-        '<div class="booking-client" style="margin:0;">' + s.name + '</div>' +
-        '<div class="booking-sub">Цена: <b>' + s.price + ' р.</b> | Стоимость расходника: ' + s.cost + ' р.</div>' +
+        '<div class="booking-client" style="margin:0;">' + s.name + ' — <b>' + total + ' р.</b></div>' +
+        '<div class="booking-sub">Работа: ' + s.price + ' р. + Расходники: ' + s.cost + ' р.</div>' +
         matInfo +
       '</div>' +
       '<div class="actions">' +
@@ -313,9 +316,15 @@ var currentNow = new Date();
   if (finMonthTitle) finMonthTitle.innerText = monthNames[viewMonth] + ' ' + viewYear;
 
   var mIncome = 0, mExpense = 0, mCount = 0;
-  db.bookings.filter(function(b) { return b.date.startsWith(monthPrefix); }).forEach(function(b) {
+ db.bookings.filter(function(b) { return b.date.startsWith(monthPrefix); }).forEach(function(b) {
     var srv = db.services.find(function(s) { return s.id === b.serviceId; });
-    if (srv) { mIncome += srv.price; mExpense += srv.cost; mCount++; }
+    if (srv) {
+      var work = Number(srv.price || 0);
+      var mat = Number(srv.cost || 0);
+      mIncome += (work + mat);
+      mExpense += mat;
+      mCount++;
+    }
   });
 
 var finStats = document.getElementById('finance-stats');
