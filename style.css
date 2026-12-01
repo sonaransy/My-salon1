@@ -9,7 +9,48 @@
   --danger: #ef4444;
   --success: #10b981;
 }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --primary: #6366f1;
+    --primary-light: rgba(99, 102, 241, 0.2);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #334155;
+    --danger: #f87171;
+    --success: #34d399;
+  }
 
+  .day, .booking-item, .form-box {
+    background: #0f172a;
+  }
+
+  .booking-note {
+    background: #334155;
+    color: #e2e8f0;
+  }
+
+  input, select {
+    background: #1e293b;
+    color: #f8fafc;
+    color-scheme: dark;
+  }
+
+  .act-btn {
+    background: #1e293b;
+    color: #f8fafc;
+  }
+
+  .btn-secondary {
+    background: #334155;
+    color: #f8fafc;
+  }
+
+  .bottom-nav {
+    background: rgba(30, 41, 59, 0.92);
+  }
+}
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 body {
