@@ -118,7 +118,13 @@ input, select {
   width: 100%; padding: 11px; margin-top: 4px; border-radius: 10px;
   border: 1px solid var(--border); font-size: 16px; background: var(--card); color: var(--text);
 }
-.btn-row { display: flex; gap: 8px; margin-top: 10px; }
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: flex-end;
+}
+
 .btn-primary {
   width: 100%; padding: 12px; background: var(--primary); color: #f2e6b1;
   border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 10px;
