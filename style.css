@@ -22,7 +22,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  padding: 14px 14px 90px;
+  padding: 14px 14px 105px;
 }
 
 .app { max-width: 480px; margin: 0 auto; }
