@@ -59,6 +59,12 @@ h2, h3, h4 { margin: 0 0 8px 0; color: var(--primary); }
 }
 .summary-card p { margin: 4px 0 0; font-size: 15px; line-height: 1.4; color: #fcf8e8; }
 
+.nav-svg {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 2px;
+}
+
 .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .icon-btn {
   width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
