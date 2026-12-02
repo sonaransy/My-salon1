@@ -11,6 +11,10 @@
   --success: #2a7f62;
 }
 
+html {
+  background-color: #f8f3dc;
+}
+
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 body {
@@ -151,6 +155,10 @@ input, select {
     --border: #522b45;
     --danger: #ff8592;
     --success: #6ee7b7;
+  }
+
+    html {
+    background-color: #23111d;
   }
 
   .summary-card {
