@@ -1,4 +1,4 @@
-const CACHE_NAME = 'salon-app-v33';
+const CACHE_NAME = 'salon-app-v34';
 const ASSETS = [
   './',
   './index.html',
