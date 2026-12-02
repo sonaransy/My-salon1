@@ -144,22 +144,57 @@ input, select {
 
 .bottom-nav {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: rgba(255, 253, 245, 0.94);
-  backdrop-filter: blur(10px);
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 420px;
+  background: rgba(255, 253, 245, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   display: flex;
-  border-top: 1px solid var(--border);
-  padding: 10px 0 calc(22px + env(safe-area-inset-bottom));
+  justify-content: space-around;
+  padding: 6px;
+  border-radius: 26px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(71, 36, 59, 0.14);
+  z-index: 100;
 }
 
 .nav-btn {
-  flex: 1; background: none; border: none; display: flex; flex-direction: column;
-  align-items: center; gap: 3px; color: var(--muted); font-size: 11px; cursor: pointer;
+  flex: 1;
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 4px;
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
 }
-.nav-btn.active { color: var(--primary); font-weight: 700; }
-.nav-icon { font-size: 20px; }
+
+.nav-btn.active {
+  background: var(--primary);
+  color: #f2e6b1;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(71, 36, 59, 0.2);
+}
+
+.nav-svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+}
+
+.nav-btn.active .nav-svg {
+  transform: scale(1.08);
+}
 
 /* Тёмная тема в той же фирменной палитре Winter Bloom + Pastel Yellow */
 @media (prefers-color-scheme: dark) {
@@ -221,7 +256,13 @@ input, select {
   }
 
   .bottom-nav {
-    background: rgba(51, 25, 42, 0.94);
+    background: rgba(51, 25, 42, 0.88);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .nav-btn.active {
+    background: #f2e6b1;
+    color: #47243b;
   }
 }
 .dev-footer {
